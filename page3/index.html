@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <title>EquipWise — Рекомендації</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="/page3/css.css">
+</head>
+<body>
+  <div class="app">
+    <aside>
+      <div class="logo">EquipWise</div>
+      <nav>
+        <a href="/">Головна</a>
+        <a href="/equipment">Обладнання</a>
+        <a href="/analytics">Аналітика</a>
+        <a class="active" href="/about">Рекомендації</a>
+        <a href="#">Звіти</a>
+        <a href="#">Налаштування</a>
+      </nav>
+      <a href="#" class="profile-icon">
+          <img src="/pictures/profile.png" alt="Профіль">
+      </a>
+    </aside>
+
+    <main>
+      {% if equipments %}
+        {% for equipment in equipments %}
+          <div class="card">
+            <h2>Рекомендації для {{ equipment.name }}</h2>
+            <hr>
+            <div class="section">
+              <div class="label">Тип: {{ equipment.type }}</div>
+              <p>Відділ: {{ equipment.department }}</p>
+              <p>Статус: {{ equipment.status }}</p>
+            </div>
+            <hr>
+            <div class="section">
+              <div class="label">Навантаження:</div>
+              <p>Поточне: {{ equipment.current_load }} / {{ equipment.max_capacity }}</p>
+              {% if equipment.current_load > equipment.max_capacity * 0.8 %}
+                <p style="color: red;">⚠️ Перевантаження!</p>
+              {% elif equipment.current_load < equipment.max_capacity * 0.3 %}
+                <p style="color: orange;">⚠️ Недовантаження!</p>
+              {% else %}
+                <p style="color: green;">✅ Нормальне навантаження</p>
+              {% endif %}
+            </div>
+            <hr>
+            <div class="section">
+              <div class="label">Рекомендації:</div>
+              {% if equipment.current_load > equipment.max_capacity * 0.8 %}
+                <p>Перенести частину навантаження на інше обладнання</p>
+                <p>Ризик простою системи</p>
+              {% elif equipment.current_load < equipment.max_capacity * 0.3 %}
+                <p>Збільшити навантаження для ефективного використання</p>
+                <p>Можлива економія ~ ${{ (equipment.purchase_cost * 0.1)|round }} на рік</p>
+              {% else %}
+                <p>Підтримувати поточний рівень навантаження</p>
+                <p>Оптимальне використання ресурсів</p>
+              {% endif %}
+            </div>
+          </div>
+        {% endfor %}
+      {% else %}
+        <div class="card">
+          <h2>Немає даних про обладнання</h2>
+          <p>Додайте обладнання для отримання рекомендацій</p>
+        </div>
+      {% endif %}
+    </main>
+  </div>
+</body>
+</html>
