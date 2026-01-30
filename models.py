@@ -32,8 +32,8 @@ class Equipment(Base):
         """Визначення статусу навантаження"""
         load_percent = self.load_percent
         if load_percent < 50:
-            return "Недовантажено"
-        elif 50 <= load_percent <= 100:
-            return "Нормальне навантаження"
+            return "Недовантажений"
+        elif 50 <= load_percent <= 80:
+            return "Використовується"
         else:
-            return "Перевантажено"
+            return "Перевантажений"

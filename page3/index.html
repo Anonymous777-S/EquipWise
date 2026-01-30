@@ -39,9 +39,9 @@
               <div class="label">Навантаження:</div>
               <p>Поточне: {{ equipment.current_load }} / {{ equipment.max_capacity }}</p>
               <p>Відсоток навантаження: {{ equipment.load_percent|round }}%</p>
-              {% if equipment.load_status == "Перевантажено" %}
+              {% if equipment.load_status == "Перевантажений" %}
                 <p style="color: red;">⚠️ {{ equipment.load_status }}!</p>
-              {% elif equipment.load_status == "Недовантажено" %}
+              {% elif equipment.load_status == "Недовантажений" %}
                 <p style="color: orange;">⚠️ {{ equipment.load_status }}!</p>
               {% else %}
                 <p style="color: green;">✅ {{ equipment.load_status }}</p>
@@ -50,10 +50,10 @@
             <hr>
             <div class="section">
               <div class="label">Рекомендації:</div>
-              {% if equipment.load_status == "Перевантажено" %}
+              {% if equipment.load_status == "Перевантажений" %}
                 <p>Перенести частину навантаження на інше обладнання</p>
                 <p>Ризик простою системи</p>
-              {% elif equipment.load_status == "Недовантажено" %}
+              {% elif equipment.load_status == "Недовантажений" %}
                 <p>Збільшити навантаження для ефективного використання</p>
                 <p>Можлива економія ~ ${{ (equipment.purchase_cost * 0.1)|round }} на рік</p>
               {% else %}

@@ -15,7 +15,7 @@
         <a class="active" href="/">Головна</a>
         <a href="/equipment">Обладнання</a>
         <a href="/analytics">Аналітика</a>
-        <a href="/about">Рекомендації</a>
+        <a href="/about">Про сервіс</a>
         <a href="#">Звіти</a>
         <a href="#">Налаштування</a>
       </nav>
@@ -35,9 +35,9 @@
           <p>Середнє навантаження: {{ avg_load }}%</p>
           <hr>
           <div class="stats">
-            {% set efficient = equipments|selectattr('current_load', '>', 30)|selectattr('current_load', '<', 80)|list %}
-            {% set underloaded = equipments|selectattr('current_load', '<', 30)|list %}
-            {% set overloaded = equipments|selectattr('current_load', '>', 80)|list %}
+          {% set efficient = equipments|selectattr('current_load', '>', 50)|selectattr('current_load', '<=', 80)|list %}
+          {% set underloaded = equipments|selectattr('current_load', '<', 50)|list %}
+          {% set overloaded = equipments|selectattr('current_load', '>', 80)|list %}
             <div class="stat"><span>Ефективно</span><strong>{{ efficient|length }}</strong></div>
             <div class="stat"><span>Недовантажено</span><strong>{{ underloaded|length }}</strong></div>
             <div class="stat"><span>Перевантажено</span><strong>{{ overloaded|length }}</strong></div>

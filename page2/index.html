@@ -14,7 +14,7 @@
         <a href="/">Головна</a>
         <a class="active" href="/equipment">Обладнання</a>
         <a href="/analytics">Аналітика</a>
-        <a href="/about">Рекомендації</a>
+        <a href="/about">Про сервіс</a>
         <a href="#">Звіти</a>
         <a href="#">Налаштування</a>
       </nav>
@@ -46,7 +46,7 @@
                   <td class="status">
                     {% if equipment.current_load > 80 %}
                       <span class="dot red"></span>Перевантажений
-                    {% elif equipment.current_load < 30 %}
+                    {% elif equipment.current_load < 50 %}
                       <span class="dot blue"></span>Недовантажений
                     {% else %}
                       <span class="dot yellow"></span>Використовується
