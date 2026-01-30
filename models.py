@@ -19,3 +19,21 @@ class Equipment(Base):
     purchase_cost = Column(Float)
     lifetime_years = Column(Integer)
     status = Column(String)
+    
+    @property
+    def load_percent(self):
+        """Розрахунок відсотка навантаження"""
+        if self.max_capacity > 0:
+            return (self.current_load / self.max_capacity) * 100
+        return 0
+    
+    @property
+    def load_status(self):
+        """Визначення статусу навантаження"""
+        load_percent = self.load_percent
+        if load_percent < 50:
+            return "Недовантажено"
+        elif 50 <= load_percent <= 100:
+            return "Нормальне навантаження"
+        else:
+            return "Перевантажено"

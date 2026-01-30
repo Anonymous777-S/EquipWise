@@ -30,26 +30,46 @@ def seed_database(db: Session):
     """Заповнити базу даних тестовими даними"""
     # Перевірка, чи таблиця порожня
     if db.query(Equipment).first() is None:
-        # Створення тестових записів
+        # Створення тестових записів (4 комп'ютери)
         test_equipment = [
             Equipment(
-                name="Принтер HP LaserJet",
-                type="Принтер",
-                department="Адміністрація",
-                max_capacity=1000.0,
-                current_load=500.0,
-                purchase_cost=250.0,
-                lifetime_years=5,
+                name="Комп'ютер Dell OptiPlex",
+                type="Комп'ютер",
+                department="IT-відділ",
+                max_capacity=100.0,
+                current_load=85.0,
+                purchase_cost=800.0,
+                lifetime_years=4,
                 status="Активний"
             ),
             Equipment(
-                name="Сканер Canon",
-                type="Сканер",
-                department="Бухгалтерія",
-                max_capacity=500.0,
-                current_load=200.0,
-                purchase_cost=150.0,
-                lifetime_years=3,
+                name="Комп'ютер Lenovo ThinkCentre",
+                type="Комп'ютер",
+                department="Маркетинг",
+                max_capacity=100.0,
+                current_load=45.0,
+                purchase_cost=750.0,
+                lifetime_years=4,
+                status="Активний"
+            ),
+            Equipment(
+                name="Комп'ютер HP EliteDesk",
+                type="Комп'ютер",
+                department="Фінанси",
+                max_capacity=100.0,
+                current_load=25.0,
+                purchase_cost=700.0,
+                lifetime_years=4,
+                status="Активний"
+            ),
+            Equipment(
+                name="Комп'ютер ASUS VivoMini",
+                type="Комп'ютер",
+                department="Відділ продажів",
+                max_capacity=100.0,
+                current_load=95.0,
+                purchase_cost=650.0,
+                lifetime_years=4,
                 status="Активний"
             )
         ]

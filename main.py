@@ -56,7 +56,7 @@ async def equipment_page(request: Request, db: Session = Depends(get_db)):
     # Отримання списку обладнання з бази даних
     equipments = get_equipment(db)
     # Рендеринг HTML сторінки з даними
-    return templates.TemplateResponse("page2/equipment.html", {"request": request, "equipments": equipments})
+    return templates.TemplateResponse("page2/index.html", {"request": request, "equipments": equipments})
 
 
 @app.get("/analytics", response_class=HTMLResponse)
@@ -65,7 +65,7 @@ async def analytics_page(request: Request, db: Session = Depends(get_db)):
     # Отримання списку обладнання з бази даних
     equipments = get_equipment(db)
     # Рендеринг HTML сторінки з даними
-    return templates.TemplateResponse("page3/analytics.html", {"request": request, "equipments": equipments})
+    return templates.TemplateResponse("page3/index.html", {"request": request, "equipments": equipments})
 
 
 @app.get("/about", response_class=HTMLResponse)
@@ -74,7 +74,7 @@ async def about_page(request: Request, db: Session = Depends(get_db)):
     # Отримання списку обладнання з бази даних
     equipments = get_equipment(db)
     # Рендеринг HTML сторінки з даними
-    return templates.TemplateResponse("page4/about.html", {"request": request, "equipments": equipments})
+    return templates.TemplateResponse("page4/index.html", {"request": request, "equipments": equipments})
 
 
 @app.get("/api/equipment", response_model=List[EquipmentSchema])

@@ -20,8 +20,8 @@ body {
   background: #f3f4f6; 
   border-radius: 10px; 
   display: flex;       
-  height: 90vh;   
-  overflow: hidden;    
+  min-height: 90vh;   
+  overflow: visible;    
   box-shadow: 0 20px 30px #0000004d; 
 }
 
@@ -93,6 +93,7 @@ main {
   min-height: calc(90vh - 48px); 
   display: flex;
   flex-direction: column;
+  overflow-y: auto;
 }
 
 /* ===== КАРТОЧКИ ===== */

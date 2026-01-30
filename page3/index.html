@@ -13,8 +13,8 @@
       <nav>
         <a href="/">Головна</a>
         <a href="/equipment">Обладнання</a>
-        <a href="/analytics">Аналітика</a>
-        <a class="active" href="/about">Рекомендації</a>
+        <a class="active" href="/analytics">Аналітика</a>
+        <a href="/about">Про сервіс</a>
         <a href="#">Звіти</a>
         <a href="#">Налаштування</a>
       </nav>
@@ -23,7 +23,7 @@
       </a>
     </aside>
 
-    <main>
+    <main style="overflow-y: auto;">
       {% if equipments %}
         {% for equipment in equipments %}
           <div class="card">
@@ -38,21 +38,22 @@
             <div class="section">
               <div class="label">Навантаження:</div>
               <p>Поточне: {{ equipment.current_load }} / {{ equipment.max_capacity }}</p>
-              {% if equipment.current_load > equipment.max_capacity * 0.8 %}
-                <p style="color: red;">⚠️ Перевантаження!</p>
-              {% elif equipment.current_load < equipment.max_capacity * 0.3 %}
-                <p style="color: orange;">⚠️ Недовантаження!</p>
+              <p>Відсоток навантаження: {{ equipment.load_percent|round }}%</p>
+              {% if equipment.load_status == "Перевантажено" %}
+                <p style="color: red;">⚠️ {{ equipment.load_status }}!</p>
+              {% elif equipment.load_status == "Недовантажено" %}
+                <p style="color: orange;">⚠️ {{ equipment.load_status }}!</p>
               {% else %}
-                <p style="color: green;">✅ Нормальне навантаження</p>
+                <p style="color: green;">✅ {{ equipment.load_status }}</p>
               {% endif %}
             </div>
             <hr>
             <div class="section">
               <div class="label">Рекомендації:</div>
-              {% if equipment.current_load > equipment.max_capacity * 0.8 %}
+              {% if equipment.load_status == "Перевантажено" %}
                 <p>Перенести частину навантаження на інше обладнання</p>
                 <p>Ризик простою системи</p>
-              {% elif equipment.current_load < equipment.max_capacity * 0.3 %}
+              {% elif equipment.load_status == "Недовантажено" %}
                 <p>Збільшити навантаження для ефективного використання</p>
                 <p>Можлива економія ~ ${{ (equipment.purchase_cost * 0.1)|round }} на рік</p>
               {% else %}
